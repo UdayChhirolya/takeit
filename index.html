@@ -7,21 +7,8 @@
   svg { width: 72px; height: 72px; animation: in 1s ease-in-out infinite alternate; } @keyframes in { from { opacity: .45; } }
   h1 { font-size: 1.6rem; letter-spacing: -.03em; margin: 18px 0 6px; } p { color: #bdb4b8; margin: 0; max-width: 32ch; } button { margin-top: 24px; border: 0; border-radius: 99px; background: #ffd23f; color: #0c0a0b; font: 600 1rem system-ui, sans-serif; padding: 15px 26px; cursor: pointer; } .off svg { animation: none; } @media (prefers-reduced-motion: reduce) { svg { animation: none; } }
 </style></head>
-<body><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffd23f" d="M8 10h48v13H8zM24 28h14v12l-14 8zM28 52l14-8v14H28z"/></svg><h1>Takeit</h1><p id="line" role="status">Opening…</p><button id="again" hidden>Try again</button>
+<body><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffd23f" d="M8 10h48v13H8zM24 28h14v12l-14 8zM28 52l14-8v14H28z"/></svg><h1>Takeit</h1><p id="line" role="status">Opening…</p><p><a style="color:#ffd23f" href="https://takeit.amplify.app/">takeit.amplify.app</a></p>
 <script>
-  // The app moves to a new address now and then. The current one is in link.json; GitHub's own API has it without delay.
-  const line = document.getElementById('line'), again = document.getElementById('again');
-  const read = async (url, options) => { const r = await fetch(url, { cache: 'no-store', ...options }); if (!r.ok) throw 0; return (await r.json()).url; };
-  async function open_() {
-    document.body.classList.remove('off'); again.hidden = true; line.textContent = 'Opening…';
-    try {
-      const url = await read('https://api.github.com/repos/UdayChhirolya/takeit/contents/link.json', { headers: { Accept: 'application/vnd.github.raw+json' } }).catch(() => read('link.json'));
-      if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url)) throw 0;
-      await fetch(url + '/icon.svg', { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(12000) });
-      location.replace(url + (location.hash.startsWith('#/') ? '/app' + location.hash : '/'));
-    } catch {
-      document.body.classList.add('off'); again.hidden = false; line.textContent = 'Takeit is taking a break right now. Please try again in a few minutes.';
-    }
-  }
-  again.onclick = open_; open_();
+  // Takeit now has a fixed address. link.json here only tells that page where the reels are made.
+  location.replace('https://takeit.amplify.app/' + (location.hash.startsWith('#/') ? 'app.html' + location.hash : ''));
 </script></body></html>
